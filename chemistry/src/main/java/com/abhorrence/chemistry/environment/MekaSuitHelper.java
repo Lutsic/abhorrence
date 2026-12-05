@@ -1,4 +1,3 @@
-
 package com.abhorrence.chemistry.environment;
 
 import mekanism.common.capabilities.Capabilities;

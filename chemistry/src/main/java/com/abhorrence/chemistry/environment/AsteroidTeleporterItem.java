@@ -1,3 +1,4 @@
+
 package com.abhorrence.chemistry.environment;
 
 import com.abhorrence.chemistry.ChemistryMod;
@@ -19,19 +20,19 @@ import net.minecraft.nbt.CompoundNBT;
 
 public class AsteroidTeleporterItem extends Item {
 
-    private static final RegistryKey<World> ASTEROID =
+    private static final RegistryKey<World> END =
             RegistryKey.getOrCreateKey(
                     Registry.WORLD_KEY,
-                    new ResourceLocation(ChemistryMod.MOD_ID, "asteroid")
+                    new ResourceLocation("minecraft", "the_end")
             );
 
-    private static final String HAS_ASTEROID_POS = "chemistry_has_asteroid_pos";
+    private static final String HAS_END_POS = "chemistry_has_end_pos";
 
-    private static final String ASTEROID_X = "chemistry_asteroid_x";
-    private static final String ASTEROID_Y = "chemistry_asteroid_y";
-    private static final String ASTEROID_Z = "chemistry_asteroid_z";
-    private static final String ASTEROID_YAW = "chemistry_asteroid_yaw";
-    private static final String ASTEROID_PITCH = "chemistry_asteroid_pitch";
+    private static final String END_X = "chemistry_end_x";
+    private static final String END_Y = "chemistry_end_y";
+    private static final String END_Z = "chemistry_end_z";
+    private static final String END_YAW = "chemistry_end_yaw";
+    private static final String END_PITCH = "chemistry_end_pitch";
 
     private static final String RETURN_DIM = "chemistry_return_dimension";
     private static final String RETURN_X = "chemistry_return_x";
@@ -69,25 +70,25 @@ public class AsteroidTeleporterItem extends Item {
 
         CompoundNBT data = serverPlayer.getPersistentData();
 
-        if (world.getDimensionKey().equals(ASTEROID)) {
-            returnFromAsteroid(serverPlayer, server, data);
+        if (world.getDimensionKey().equals(END)) {
+            returnFromEnd(serverPlayer, server, data);
         } else {
-            travelToAsteroid(serverPlayer, server, data);
+            travelToEnd(serverPlayer, server, data);
         }
 
         return ActionResult.resultSuccess(stack);
     }
 
-    private static void travelToAsteroid(
+    private static void travelToEnd(
             ServerPlayerEntity player,
             MinecraftServer server,
             CompoundNBT data
     ) {
-        ServerWorld asteroid = server.getWorld(ASTEROID);
+        ServerWorld end = server.getWorld(END);
 
-        if (asteroid == null) {
+        if (end == null) {
             player.sendStatusMessage(
-                    new StringTextComponent("Asteroid dimension is unavailable!"),
+                    new StringTextComponent("End dimension is unavailable!"),
                     true
             );
             return;
@@ -105,37 +106,37 @@ public class AsteroidTeleporterItem extends Item {
         data.putFloat(RETURN_YAW, player.rotationYaw);
         data.putFloat(RETURN_PITCH, player.rotationPitch);
 
-        // Restore the previous asteroid position or use the initial spawn.
+        // Restore the previous End position or use the initial spawn.
         double x = 0.0;
         double y = 100.0;
         double z = 0.0;
         float yaw = 0.0F;
         float pitch = 0.0F;
 
-        if (data.getBoolean(HAS_ASTEROID_POS)) {
-            x = data.getDouble(ASTEROID_X);
-            y = data.getDouble(ASTEROID_Y);
-            z = data.getDouble(ASTEROID_Z);
-            yaw = data.getFloat(ASTEROID_YAW);
-            pitch = data.getFloat(ASTEROID_PITCH);
+        if (data.getBoolean(HAS_END_POS)) {
+            x = data.getDouble(END_X);
+            y = data.getDouble(END_Y);
+            z = data.getDouble(END_Z);
+            yaw = data.getFloat(END_YAW);
+            pitch = data.getFloat(END_PITCH);
         }
 
-        player.teleport(asteroid, x, y, z, yaw, pitch);
+        player.teleport(end, x, y, z, yaw, pitch);
     }
 
-    private static void returnFromAsteroid(
+    private static void returnFromEnd(
             ServerPlayerEntity player,
             MinecraftServer server,
             CompoundNBT data
     ) {
-        // Save the current asteroid position.
-        data.putBoolean(HAS_ASTEROID_POS, true);
+        // Save the current End position.
+        data.putBoolean(HAS_END_POS, true);
 
-        data.putDouble(ASTEROID_X, player.getPosX());
-        data.putDouble(ASTEROID_Y, player.getPosY());
-        data.putDouble(ASTEROID_Z, player.getPosZ());
-        data.putFloat(ASTEROID_YAW, player.rotationYaw);
-        data.putFloat(ASTEROID_PITCH, player.rotationPitch);
+        data.putDouble(END_X, player.getPosX());
+        data.putDouble(END_Y, player.getPosY());
+        data.putDouble(END_Z, player.getPosZ());
+        data.putFloat(END_YAW, player.rotationYaw);
+        data.putFloat(END_PITCH, player.rotationPitch);
 
         // Restore the previous dimension.
         if (!data.contains(RETURN_DIM)) {

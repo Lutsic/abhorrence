@@ -1,7 +1,6 @@
 
 package com.abhorrence.chemistry.environment;
 
-import com.abhorrence.chemistry.ChemistryMod;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.potion.EffectInstance;
@@ -13,19 +12,19 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(
-        modid = ChemistryMod.MOD_ID,
+        modid = "chemistry",
         bus = Mod.EventBusSubscriber.Bus.FORGE
 )
 public final class AsteroidSurvivalHandler {
 
-    private static final ResourceLocation ASTEROID_DIMENSION =
-            new ResourceLocation(ChemistryMod.MOD_ID, "asteroid");
+    private static final ResourceLocation END_DIMENSION =
+            new ResourceLocation("minecraft", "the_end");
 
     private static final String EXPOSURE_TICKS =
-            "chemistry_asteroid_exposure";
+            "chemistry_end_exposure";
 
-    private static final String WAS_IN_ASTEROID =
-            "chemistry_was_in_asteroid";
+    private static final String WAS_IN_END =
+            "chemistry_was_in_end";
 
     private static final int MAX_EXPOSURE_TICKS = 300;
 
@@ -51,23 +50,23 @@ public final class AsteroidSurvivalHandler {
             return;
         }
 
-        boolean inAsteroid = player.world
+        boolean inEnd = player.world
                 .getDimensionKey()
                 .getLocation()
-                .equals(ASTEROID_DIMENSION);
+                .equals(END_DIMENSION);
 
         CompoundNBT data = player.getPersistentData();
 
-        // Player has left the asteroid dimension.
-        if (!inAsteroid) {
-            if (data.getBoolean(WAS_IN_ASTEROID)) {
+        // Player has left the End dimension.
+        if (!inEnd) {
+            if (data.getBoolean(WAS_IN_END)) {
                 resetExposure(player, data);
             }
 
             return;
         }
 
-        data.putBoolean(WAS_IN_ASTEROID, true);
+        data.putBoolean(WAS_IN_END, true);
 
         boolean hasSuit =
                 MekaSuitHelper.hasFullChargedMekaSuit(player);
@@ -141,7 +140,7 @@ public final class AsteroidSurvivalHandler {
             CompoundNBT data
     ) {
         data.putInt(EXPOSURE_TICKS, 0);
-        data.putBoolean(WAS_IN_ASTEROID, false);
+        data.putBoolean(WAS_IN_END, false);
 
         removeExposureEffects(player);
     }
