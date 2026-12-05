@@ -4,6 +4,7 @@
 # $2 - no_resourcepacks
 # $3 - no_chemistry
 # $4 - no_external
+# $5 - no_shaders
 
 set -e
 
@@ -18,6 +19,12 @@ if [ $2 == "0" ]; then
     zip -r -9 "../../build/resourcepacks/AE2 textures backport.zip" . > /dev/null
     cd ../../
     echo "[Resourcepacks] Added AE2Textures to build."
+fi
+
+if [ $5 == "0" ]; then
+    mkdir -p build/shaderpacks
+    zip -r -9 "build/shaderpacks/IterationT-Abhorrence.zip" shaders > /dev/null
+    echo "[Shaderpacks] Added IterationT-Abhorrence to build."
 fi
 
 if [ $3 == "0" ]; then

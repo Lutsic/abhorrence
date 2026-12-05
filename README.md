@@ -9,6 +9,14 @@ The modpack is still under active development and is not meant to be played in i
 
 Game version: `1.16.5`, Modloader: `Forge 36.2.34`
 
+## Shaders
+
+This modpack uses **iterationT 3.2.0 Abhorrence**. A modified fork of **iterationT 3.2.0** by **Tahnass**.
+
+All original code and intellectual property belong to Tahnass. This fork is maintained for the Abhorrence modpack and is distributed free of charge, with no commercial intent.
+
+See [here](shaders/credits.md) for full attribution.
+
 ## Build script
 The build script is intended for development, not for regular players. The script was written for Arch Linux, but it can also be used on other linux distributions. Make sure your system have Python and zip utility. If you still want to try it, here are the instructions:
 
@@ -28,3 +36,4 @@ python build.py
 ## Credits
 - [AE2 textures backport](resourcepacks/AE2Textures/credits.md)
 - [Mods in game_files/mods](game_files/mods/credits.md)
+- [iterationT 3.2.0 Abhorrence](shaders/credits.md)

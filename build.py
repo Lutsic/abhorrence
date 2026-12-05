@@ -26,6 +26,11 @@ parser.add_argument(
     action="store_true"
 )
 
+parser.add_argument(
+    "--no_shaders",
+    action="store_true"
+)
+
 args = parser.parse_args()
 
 found = False
@@ -33,6 +38,7 @@ target_folder = ""
 no_resourcepacks = "0"
 no_chemistry = "0"
 no_external = "0"
+no_shaders = "0"
 
 if args.no_resourcepacks:
     no_resourcepacks = "1"
@@ -42,6 +48,9 @@ if args.no_chemistry:
 
 if args.no_external:
     no_external = "1"
+
+if args.no_shaders:
+    no_shaders = "1"
 
 if args.target != None:
     found = True
@@ -63,6 +72,6 @@ with open("build.config", "r") as f:
     print("[General] Target .minecraft folder:", target_folder)
 
 subprocess.run(
-    ["bash", "modpack_builder/build.sh", target_folder, no_resourcepacks, no_chemistry, no_external],
+    ["bash", "modpack_builder/build.sh", target_folder, no_resourcepacks, no_chemistry, no_external, no_shaders],
     check=True
 )
