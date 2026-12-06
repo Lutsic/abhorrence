@@ -2,6 +2,9 @@ import subprocess
 import os
 import argparse
 import time
+import shutil
+from pathlib import Path
+import sys
 
 start_time = time.perf_counter()
 
@@ -38,22 +41,6 @@ args = parser.parse_args()
 
 found = False
 target_folder = ""
-no_resourcepacks = "0"
-no_chemistry = "0"
-no_external = "0"
-no_shaders = "0"
-
-if args.no_resourcepacks:
-    no_resourcepacks = "1"
-
-if args.no_chemistry:
-    no_chemistry = "1"
-
-if args.no_external:
-    no_external = "1"
-
-if args.no_shaders:
-    no_shaders = "1"
 
 if args.target != None:
     found = True
@@ -72,14 +59,105 @@ with open("build.config", "r") as f:
                 break
     if not found:
         raise ValueError("Valid target .minecraft folder path not found in build.config file.")
-    print("[General] Target .minecraft folder:", target_folder)
 
-try:
-    subprocess.run(
-        ["bash", "modpack_builder/build.sh", target_folder, no_resourcepacks, no_chemistry, no_external, no_shaders],
+def update_progress(stage, text=""):
+    total = 5
+    full = 10/total * stage
+    empty = 10 - full
+    print("\033[2A", end="")
+    print(f"\033[2K<{"\033[0;32m=\033[0m" * int(full)}{"-" * int(empty)}> \033[1m{stage}/{total}\033[0m")
+    if text != "":
+        print(f"\033[2K \033[1m> {text}\033[0m")
+
+def error_message():
+    print(f"\n\n\033[1;31mBuild failed\033[0m in {time.perf_counter() - start_time:.2f} seconds.")
+    sys.exit(1)
+
+print("Target directory:", target_folder, end="\n\n")
+print("Building Abhorrence Modpack\n")
+
+update_progress(0, "Deleting old build directory...")
+shutil.rmtree("build", ignore_errors=True)
+
+update_progress(0, "Creating build directory...")
+Path("build").mkdir(parents=True, exist_ok=True)
+
+update_progress(0, "Copying game files...")
+shutil.copytree(
+    Path("game_files"),
+    Path("build/game_files"),
+    dirs_exist_ok=True,
+    copy_function=shutil.copy2
+)
+
+if not args.no_resourcepacks:
+    update_progress(1, "Creating resourcepacks directory...")
+    Path("build/resourcepacks").mkdir(parents=True, exist_ok=True)
+    update_progress(1, "Zipping AE2 textures backport...")
+    try:
+        subprocess.run(
+        ["zip", "-r", "-9", "build/resourcepacks/AE2 textures backport.zip", "resourcepacks/AE2Textures"],
+        stdout=subprocess.DEVNULL,
         check=True
-    )
-    elapsed_time = time.perf_counter() - start_time
-    print(f"[General] Build finished successfully in {elapsed_time:.2f} seconds.")
-except subprocess.CalledProcessError as e:
-    print("[ERROR] Build Failed! Check the build/build.log for details.")
+        )
+    except subprocess.CalledProcessError as e:
+        error_message()
+    update_progress(2, "Added AE2 textures backport to build")
+
+if not args.no_shaders:
+    update_progress(2, "Creating shaderpacks directory...")
+    Path("build/shaderpacks").mkdir(parents=True, exist_ok=True)
+    update_progress(2, "Zipping iterationT 3.2.0 Abhorrence...")
+    try:
+        subprocess.run(
+        ["zip", "-r", "-9", "build/shaderpacks/IterationT-Abhorrence.zip", "shaders"],
+        stdout=subprocess.DEVNULL,
+        check=True
+        )
+    except subprocess.CalledProcessError as e:
+        error_message()
+    update_progress(3, "Added iterationT 3.2.0 Abhorrence to build")
+
+if not args.no_chemistry:
+    update_progress(3, "Compiling chemistry mod...")
+    try:
+        subprocess.run(
+        ["./gradlew", "build"],
+        stdout=subprocess.DEVNULL,
+        cwd="chemistry",
+        check=True
+        )
+    except subprocess.CalledProcessError as e:
+        error_message()
+    update_progress(3, "Copying chemistry mod to build...")
+    Path("build/mods").mkdir(parents=True, exist_ok=True)
+    jars = list(Path("chemistry/build/libs").glob("chemistry-*.jar"))
+
+    if not jars:
+        error_message()
+
+    for jar in jars:
+        shutil.copy2(jar, "build/mods/")
+    update_progress(4, "Added chemistry mod to build")
+
+if not args.no_external:
+    update_progress(4, "Copying external mods to build...")
+    update_progress(4, "")
+    try:
+        subprocess.run(
+        ["python", "modpack_builder/external.py"],
+        check=True
+        )
+    except subprocess.CalledProcessError as e:
+        error_message()
+    update_progress(4, "Added external mods to build")
+
+update_progress(5, "Copying build to target directory...")
+shutil.copytree(
+    Path("build"),
+    Path(target_folder),
+    dirs_exist_ok=True,
+    copy_function=shutil.copy2
+)
+update_progress(5, "")
+print(f"\n\n\033[1;32mBuild successful\033[0m in {time.perf_counter() - start_time:.2f} seconds.")

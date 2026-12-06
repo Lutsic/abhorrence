@@ -28,7 +28,7 @@ for mod in other_index["files"]:
     total_files += 1
 
 for mod in modrith_index["files"]:
-    print(f"\r[External] Downloaded {current_file}/{total_files} files.", end="")
+    print(f"\r\033[1m > Downloaded {current_file}/{total_files} external files.\033[0m", end="")
     url = mod["downloads"][0]
     path = build_dir / mod["path"]
 
@@ -38,7 +38,7 @@ for mod in modrith_index["files"]:
     current_file += 1
 
 for mod in other_index["files"]:
-    print(f"\r[External] Downloaded {current_file}/{total_files} files.", end="")
+    print(f"\r\033[1m > Downloaded {current_file}/{total_files} external files.\033[0m", end="")
     url = mod["downloads"][0]
     path = build_dir / mod["path"]
 
@@ -47,6 +47,6 @@ for mod in other_index["files"]:
     download_file(url, str(path))
     current_file += 1
 
-print(f"\r[External] Downloaded {current_file}/{total_files} files.", end="")
+print(f"\r\033[1m > Downloaded {current_file}/{total_files} external files.\033[0m", end="")
 print("")
     
