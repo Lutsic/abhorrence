@@ -31,9 +31,17 @@ The build script is intended for development, not for regular players. The scrip
 ```bash
 python build.py
 ```
-4. If the build finished without errors, you can launch the game.
+You can skip certain parts of the build process using arguments:
+```bash
+--no_resourcepacks # Skips resourcepacks
+--no_chemistry # Skips chemistry mod compilation
+--no_shaders # Skips shaderpack 
+--no_external # Skips external files downloading
+```
+4. If the build finished without errors, you can launch the game. 
+You can access detailed log file at `build/build.log`
 
-## Credits
+## Credits & Attribution
 - [AE2 textures backport](resourcepacks/AE2Textures/credits.md)
 - [Mods in game_files/mods](game_files/mods/credits.md)
 - [iterationT 3.2.0 Abhorrence](shaders/credits.md)

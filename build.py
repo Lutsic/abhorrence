@@ -1,6 +1,9 @@
 import subprocess
 import os
 import argparse
+import time
+
+start_time = time.perf_counter()
 
 parser = argparse.ArgumentParser(
     description="Build tool for Abhorrence"
@@ -71,7 +74,12 @@ with open("build.config", "r") as f:
         raise ValueError("Valid target .minecraft folder path not found in build.config file.")
     print("[General] Target .minecraft folder:", target_folder)
 
-subprocess.run(
-    ["bash", "modpack_builder/build.sh", target_folder, no_resourcepacks, no_chemistry, no_external, no_shaders],
-    check=True
-)
+try:
+    subprocess.run(
+        ["bash", "modpack_builder/build.sh", target_folder, no_resourcepacks, no_chemistry, no_external, no_shaders],
+        check=True
+    )
+    elapsed_time = time.perf_counter() - start_time
+    print(f"[General] Build finished successfully in {elapsed_time:.2f} seconds.")
+except subprocess.CalledProcessError as e:
+    print("[ERROR] Build Failed! Check the build/build.log for details.")
