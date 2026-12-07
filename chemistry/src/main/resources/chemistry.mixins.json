@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.abhorrence.chemistry.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "chemistry.refmap.json",
+  "mixins": [
+    "EndGravityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

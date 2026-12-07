@@ -9,17 +9,27 @@ repositories {
         url "https://maven.blamejared.com"
     }
 }
+repositories {
+    maven {
+        url = "https://repo.spongepowered.org/repository/maven-public/"
+    }
+}
 
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
         mavenCentral()
+        maven {
+            url = 'https://repo.spongepowered.org/repository/maven-public/'
+        }
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
 }
 apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'org.spongepowered.mixin'
 // Only edit below this line, the above code adds and enables the necessary things for Forge to be setup.
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
@@ -65,6 +75,9 @@ minecraft {
             // You can set various levels here.
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
+
+            property 'mixin.debug.verbose', 'true'
+            property 'mixin.debug.export', 'true'
 
             mods {
                 chemistry {
@@ -147,6 +160,14 @@ dependencies {
     implementation fg.deobf("curse.maven:patchouli-306770:3847029")
     implementation fg.deobf("curse.maven:applied-energistics-2-223794:3608871")
 
+    // Mixin
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    mixin {
+        add sourceSets.main, 'chemistry.refmap.json'
+        config 'chemistry.mixins.json'
+    }
+
     // You may put jars on which you depend on in ./libs or you may define them like so..
     // compile "some.group:artifact:version:classifier"
     // compile "some.group:artifact:version"
@@ -177,6 +198,7 @@ jar {
             "Implementation-Title": project.name,
             "Implementation-Version": "${version}",
             "Implementation-Vendor" :"chemistrysareus",
+            "MixinConfigs": "chemistry.mixins.json",
             "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
