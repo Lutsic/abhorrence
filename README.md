@@ -18,7 +18,7 @@ All original code and intellectual property belong to Tahnass. This fork is main
 See [here](shaders/credits.md) for full attribution.
 
 ## Developers
-- [Lutsic](https://github.com/Lutsic/abhorrence/) - Lead Developer
+- [Lutsic](https://github.com/Lutsic/) - Lead Developer
 - [Artian](https://t.me/Artian21) - Music Composer
 
 ## Build script
