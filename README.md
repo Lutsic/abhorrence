@@ -17,6 +17,10 @@ All original code and intellectual property belong to Tahnass. This fork is main
 
 See [here](shaders/credits.md) for full attribution.
 
+## Developers
+- [Lutsic](https://github.com/Lutsic/abhorrence/) - Lead Developer
+- [Artian](https://t.me/Artian21) - Music Composer
+
 ## Build script
 The build script is intended for development, not for regular players. The script was written for Arch Linux, but it can also be used on other linux distributions. Make sure your system have Python and zip utility. If you still want to try it, here are the instructions:
 
