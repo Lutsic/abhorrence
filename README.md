@@ -1,4 +1,5 @@
 # Abhorrence
+### A unique minecraft modpack with knowledge-based Metaprogression.
 ![screenshot1](assets/screenshot1.png)
 
 ## Current state
