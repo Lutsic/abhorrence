@@ -1,5 +1,5 @@
 # Abhorrence
-A minecraft modpack.
+![screenshot1](assets/screenshot1.png)
 
 ## Current state
 The modpack is still under active development and is not meant to be played in its current state
