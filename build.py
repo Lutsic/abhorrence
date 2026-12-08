@@ -85,7 +85,7 @@ Path("build").mkdir(parents=True, exist_ok=True)
 update_progress(0, "Copying game files...")
 shutil.copytree(
     Path("game_files"),
-    Path("build/game_files"),
+    Path("build/"),
     dirs_exist_ok=True,
     copy_function=shutil.copy2
 )
@@ -96,8 +96,9 @@ if not args.no_resourcepacks:
     update_progress(1, "Zipping AE2 textures backport...")
     try:
         subprocess.run(
-        ["zip", "-r", "-9", "build/resourcepacks/AE2 textures backport.zip", "resourcepacks/AE2Textures"],
+        ["zip", "-r", "-9", "../../build/resourcepacks/AE2 textures backport.zip", "."],
         stdout=subprocess.DEVNULL,
+        cwd="resourcepacks/AE2Textures/",
         check=True
         )
     except subprocess.CalledProcessError as e:
