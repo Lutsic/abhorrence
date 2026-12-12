@@ -28,6 +28,11 @@ parser.add_argument(
 )
 
 parser.add_argument(
+    "--no_core",
+    action="store_true"
+)
+
+parser.add_argument(
     "--no_external",
     action="store_true"
 )
@@ -61,7 +66,7 @@ with open("build.config", "r") as f:
         raise ValueError("Valid target .minecraft folder path not found in build.config file.")
 
 def update_progress(stage, text=""):
-    total = 5
+    total = 6
     full = 10/total * stage
     empty = 10 - full
     print("\033[2A", end="")
@@ -141,9 +146,31 @@ if not args.no_chemistry:
         shutil.copy2(jar, "build/mods/")
     update_progress(4, "Added chemistry mod to build")
 
+if not args.no_core:
+    update_progress(4, "Compiling core mod...")
+    try:
+        subprocess.run(
+            ["./gradlew", "build"],
+            stdout=subprocess.DEVNULL,
+            cwd="core",
+            check=True
+        )
+    except subprocess.CalledProcessError as e:
+        error_message()
+    update_progress(4, "Copying core mod to build...")
+    Path("build/mods").mkdir(parents=True, exist_ok=True)
+    jars = list(Path("core/build/libs").glob("abhorrence-*.jar"))
+
+    if not jars:
+        error_message()
+
+    for jar in jars:
+        shutil.copy2(jar, "build/mods/")
+    update_progress(5, "Added core mod to build")
+
 if not args.no_external:
-    update_progress(4, "Copying external mods to build...")
-    update_progress(4, "")
+    update_progress(5, "Copying external mods to build...")
+    update_progress(5, "")
     try:
         subprocess.run(
         ["python", "modpack_builder/external.py"],
@@ -151,14 +178,15 @@ if not args.no_external:
         )
     except subprocess.CalledProcessError as e:
         error_message()
-    update_progress(4, "Added external mods to build")
+    update_progress(5, "Added external mods to build")
 
-update_progress(5, "Copying build to target directory...")
+os.remove("build/mods/credits.md")
+update_progress(6, "Copying build to target directory...")
 shutil.copytree(
     Path("build"),
     Path(target_folder),
     dirs_exist_ok=True,
     copy_function=shutil.copy2
 )
-update_progress(5, "")
-print(f"\n\n\033[1;32mBuild successful\033[0m in {time.perf_counter() - start_time:.2f} seconds.")
+update_progress(6, "")
+print(f"\n\n\033[1;32mBUILD SUCCESSFUL\033[0m in {time.perf_counter() - start_time:.2f} seconds.")

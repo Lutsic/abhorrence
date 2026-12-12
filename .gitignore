@@ -5,3 +5,8 @@ chemistry/build/
 chemistry/run/
 chemistry/.idea/
 chemistry/.gradle/
+
+core/build/
+core/run/
+core/.idea/
+core/.gradle/
