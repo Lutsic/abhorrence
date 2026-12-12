@@ -2,7 +2,7 @@ import json
 import requests
 from pathlib import Path
 
-def download_file(url, path):
+def download_file(url: str, path: str):
      with requests.get(url, stream=True, timeout=(10, 60)) as response:
         response.raise_for_status()
 
