@@ -53,6 +53,7 @@ You can skip certain parts of the build process using arguments:
 ```bash
 --no_resourcepacks # Skips resourcepacks
 --no_chemistry # Skips chemistry mod compilation
+--no_core # Skips core mod compilation
 --no_shaders # Skips shaderpack 
 --no_external # Skips external files downloading
 ```
