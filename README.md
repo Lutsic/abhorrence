@@ -19,7 +19,7 @@ The goal is to make exploration and curiosity the primary driving forces of prog
 The modpack is still under active development and is not meant to be played in its current state
 
 ## Mods
-16 external mods, 17 total. [Detailed modlist](modlist.md)
+16 external mods, 18 total. [Detailed modlist](modlist.md)
 
 Game version: `1.16.5`, Modloader: `Forge 36.2.34`
 

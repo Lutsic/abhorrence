@@ -1,6 +1,7 @@
 # Modlist
 16 external mods, 17 total.
 ## Custom mods
+- **Abhorrence: Core**
 - **Abhorrence: Chemistry**
 ## Content mods
 - **Mekanism** `1.16.5-10.1.2.457`

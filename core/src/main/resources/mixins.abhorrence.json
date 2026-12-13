@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.abhorrence.core.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.abhorrence.refmap.json",
+  "mixins": [],
+  "client": [
+    "ExperimentalSettingsMixin",
+    "EntityRendererManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
