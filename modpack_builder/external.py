@@ -2,6 +2,9 @@ import json
 import requests
 from pathlib import Path
 
+GREEN = "\033[0;32m"
+RESET = "\033[0m"
+
 def download_file(url: str, path: str):
      with requests.get(url, stream=True, timeout=(10, 60)) as response:
         response.raise_for_status()

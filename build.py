@@ -4,6 +4,8 @@ import shutil
 from pathlib import Path
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
+import traceback
 
 from modpack_builder.chemistry import chemistry
 from modpack_builder.shaders import shaders
@@ -12,6 +14,9 @@ from modpack_builder.core import core
 from modpack_builder.external import external
 
 start_time = time.perf_counter()
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+os.chdir(SCRIPT_DIR)
 
 #ANSI ESCAPE CODES
 RESET = "\033[0m"
@@ -122,7 +127,8 @@ try:
             result = future.result()
             progress.update(result[0], result[1])
 except Exception as e:
-    print(e)
+    print(f"\n{BOLD_RED}Error:{RESET}")
+    traceback.print_exc()
     print(f"\n\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
     sys.exit(1)
 
