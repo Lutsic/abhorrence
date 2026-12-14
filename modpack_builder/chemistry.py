@@ -5,9 +5,17 @@ import shutil
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
 
-def chemistry(disabled: bool):
+def chemistry(disabled: bool, release=False):
     if disabled:
         return [3, f"{GREEN}IDLE{RESET}"]
+
+    if release:
+        saving_path = "build/mrpack/overrides/mods/"
+        Path("build/mrpack/overrides/mods").mkdir(parents=True, exist_ok=True)
+    else:
+        saving_path = "build/mods/"
+        Path("build/mods").mkdir(parents=True, exist_ok=True)
+
     try:
         subprocess.run(
             ["./gradlew", "build"],
@@ -17,12 +25,12 @@ def chemistry(disabled: bool):
         )
     except subprocess.CalledProcessError as e:
         raise e
-    Path("build/mods").mkdir(parents=True, exist_ok=True)
+
     jars = list(Path("chemistry/build/libs").glob("chemistry-*.jar"))
 
     if not jars:
         error_message()
 
     for jar in jars:
-        shutil.copy2(jar, "build/mods/")
+        shutil.copy2(jar, saving_path)
     return [3, f"{GREEN}IDLE{RESET}"]

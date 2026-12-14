@@ -1,0 +1,10 @@
+{
+  "target_dir": "/home/lutsic/.local/share/PrismLauncher/instances/Abhorrence dev/minecraft/",
+  "release_version": "test-build",
+
+  "no_resourcepacks": false,
+  "no_shaders": false,
+  "no_core": false,
+  "no_chemistry": false,
+  "no_external": false
+}

@@ -4,13 +4,20 @@ from pathlib import Path
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
 
-def shaders(disabled: bool):
+def shaders(disabled: bool, release=False):
     if disabled:
         return
-    Path("build/shaderpacks").mkdir(parents=True, exist_ok=True)
+
+    if release:
+        saving_path = "build/mrpack/overrides/shaderpacks/IterationT-Abhorrence.zip"
+        Path("build/mrpack/overrides/shaderpacks").mkdir(parents=True, exist_ok=True)
+    else:
+        saving_path = "build/shaderpacks/IterationT-Abhorrence.zip"
+        Path("build/shaderpacks").mkdir(parents=True, exist_ok=True)
+
     try:
         subprocess.run(
-            ["zip", "-r", "-9", "build/shaderpacks/IterationT-Abhorrence.zip", "shaders"],
+            ["zip", "-r", "-9", saving_path, "shaders"],
             stdout=subprocess.DEVNULL,
             check=True
         )
