@@ -35,30 +35,8 @@ See [here](shaders/credits.md) for full attribution.
 - [Lutsic](https://github.com/Lutsic/) - Lead Developer
 - [Artian](https://t.me/Artian21) - Music Composer
 
-## Build script
-The build script is intended for development, not for regular players. The script was written for Arch Linux, but it can also be used on other linux distributions. Make sure your system have Python and zip utility. If you still want to try it, here are the instructions:
-
-1. You need a launcher that supports multiple game instances. If you don't have one, we recommend using [Prism](https://prismlauncher.org/). Create a new instance with game version 1.16.5 and modloader Forge 36.2.34. Copy the path to its .minecraft folder.
-
-2. Change the target .minecraft folder path in `build.config`. This is where the modpack will be installed:
-```
-# Target .minecraft folder
-/path/to/your/.minecraft/folder/
-```
-3. Run the script:
-```bash
-python build.py
-```
-You can skip certain parts of the build process using arguments:
-```bash
---no_resourcepacks # Skips resourcepacks
---no_chemistry # Skips chemistry mod compilation
---no_core # Skips core mod compilation
---no_shaders # Skips shaderpack 
---no_external # Skips external files downloading
-```
-4. If the build finished without errors, you can launch the game. 
-You can access detailed log file at `build/build.log`
+## Other links
+- [Modpack builder docs](modpack_builder/docs.md)
 
 ## Credits & Attribution
 - [AE2 textures backport](resourcepacks/AE2Textures/credits.md)
