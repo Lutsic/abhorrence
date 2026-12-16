@@ -7,7 +7,8 @@
   "mixins": [],
   "client": [
     "ExperimentalSettingsMixin",
-    "EntityRendererManagerMixin"
+    "EntityRendererManagerMixin",
+    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1

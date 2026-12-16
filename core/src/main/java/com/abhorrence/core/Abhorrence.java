@@ -18,12 +18,37 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.stream.Collectors;
 
+import com.abhorrence.core.knowledge.KnowledgeManager;
+import com.abhorrence.core.knowledge.StationRegistry;
+import com.abhorrence.core.recipe.RecipeCategoryRegistry;
+import com.abhorrence.core.recipe.RecipeIndex;
+import com.abhorrence.core.recipe.RecipeDiscoveryService;
+import com.abhorrence.core.recipe.RecipeIntegration;
+import com.abhorrence.core.network.NetworkHandler;
+
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.CapabilityManager;
+
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.nbt.INBT;
+import net.minecraft.util.Direction;
+
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod("abhorrence")
 public class Abhorrence
 {
+    public static final String MOD_ID = "abhorrence";
     // Directly reference a log4j logger.
-    private static final Logger LOGGER = LogManager.getLogger();
+    public static final Logger LOGGER = LogManager.getLogger();
+
+    public static final RecipeCategoryRegistry RECIPE_CATEGORIES =
+            new RecipeCategoryRegistry();
+
+    public static final RecipeIndex RECIPE_INDEX =
+            new RecipeIndex();
+
+    public static final RecipeDiscoveryService RECIPE_DISCOVERY =
+            new RecipeDiscoveryService(RECIPE_CATEGORIES);
 
     public Abhorrence() {
         // Register the setup method for modloading
@@ -37,13 +62,46 @@ public class Abhorrence
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
-    }
+        }
 
-    private void setup(final FMLCommonSetupEvent event)
-    {
-        // some preinit code
-        LOGGER.info("HELLO FROM PREINIT");
-        LOGGER.info("DIRT BLOCK >> {}", Blocks.DIRT.getRegistryName());
+    private void setup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(StationRegistry::registerVanillaStations);
+
+        event.enqueueWork(() -> {
+            RecipeIntegration.registerVanilla(RECIPE_CATEGORIES);
+        });
+
+        event.enqueueWork(() -> {
+            CapabilityManager.INSTANCE.register(
+                    KnowledgeManager.class,
+                    new Capability.IStorage<KnowledgeManager>() {
+                        @Override
+                        public INBT writeNBT(
+                                Capability<KnowledgeManager> capability,
+                                KnowledgeManager instance,
+                                Direction side
+                        ) {
+                            return new CompoundNBT();
+                        }
+
+                        @Override
+                        public void readNBT(
+                                Capability<KnowledgeManager> capability,
+                                KnowledgeManager instance,
+                                Direction side,
+                                INBT nbt
+                        ) {
+                        }
+                    },
+                    () -> {
+                        throw new IllegalStateException(
+                                "KnowledgeManager requires a player UUID"
+                        );
+                    }
+            );
+        });
+
+        event.enqueueWork(NetworkHandler::register);
     }
 
     private void doClientStuff(final FMLClientSetupEvent event) {

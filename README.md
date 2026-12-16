@@ -1,6 +1,6 @@
 # Abhorrence
 ### A unique minecraft modpack with knowledge-based Metaprogression.
-![screenshot1](assets/screenshot1.png)
+![screenshot1](docs/images/screenshot1.png)
 
 ## Core Concept
 A hardcore Minecraft modpack built around exploration, discovery, and knowledge-based metaprogression.
