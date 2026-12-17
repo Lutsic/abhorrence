@@ -1,0 +1,47 @@
+package com.abhorrence.core.jei;
+
+import com.abhorrence.core.Abhorrence;
+
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.api.recipe.category.IRecipeCategory;
+
+import net.minecraft.util.ResourceLocation;
+
+import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.constants.VanillaTypes;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+
+import java.util.Collections;
+
+//@JeiPlugin
+public class AbhorrenceJeiPlugin implements IModPlugin {
+
+    private static final ResourceLocation UID =
+            new ResourceLocation(Abhorrence.MOD_ID, "jei_plugin");
+
+    private static IJeiRuntime jeiRuntime;
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return UID;
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        jeiRuntime = runtime;
+
+        // JeiIngredientVisibility.initialize(runtime);
+
+        Abhorrence.LOGGER.info(
+                "[Abhorrence] JEI ingredient visibility initialized"
+        );
+    }
+
+    public static IJeiRuntime getJeiRuntime() {
+        return jeiRuntime;
+    }
+}

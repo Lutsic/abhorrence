@@ -1,0 +1,159 @@
+package com.abhorrence.core.jei;
+
+import com.abhorrence.core.client.ClientKnowledgeCache;
+import com.abhorrence.core.Abhorrence;
+
+import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.api.constants.VanillaTypes;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.registry.Registry;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import net.minecraft.block.Blocks;
+import net.minecraft.item.Items;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+
+import mezz.jei.api.constants.VanillaTypes;
+
+import java.util.Collection;
+import java.util.Collections;
+
+public final class JeiIngredientVisibility {
+
+    private static IJeiRuntime runtime;
+
+    private static final List<ItemStack> ALL_ITEMS =
+            new ArrayList<>();
+
+    private static final Set<ResourceLocation> VISIBLE_ITEMS =
+            new HashSet<>();
+
+    private static boolean initialized = false;
+    private static boolean pendingRefresh = false;
+
+    private JeiIngredientVisibility() {
+    }
+
+    public static void initialize(IJeiRuntime jeiRuntime) {
+        /*
+        runtime = jeiRuntime;
+
+        Minecraft.getInstance().enqueue(() -> {
+            Collection<ItemStack> ingredients =
+                    runtime.getIngredientManager()
+                            .getAllIngredients(VanillaTypes.ITEM);
+
+            ItemStack registeredStone = null;
+
+            for (ItemStack stack : ingredients) {
+                if (stack.getItem() == Items.STONE) {
+                    registeredStone = stack;
+                    break;
+                }
+            }
+
+            if (registeredStone == null) {
+                Abhorrence.LOGGER.error(
+                        "[Abhorrence] Stone not found in JEI"
+                );
+                return;
+            }
+
+            Abhorrence.LOGGER.info(
+                    "[Abhorrence] Removing registered instance: {}",
+                    registeredStone
+            );
+
+            runtime.getIngredientManager()
+                    .removeIngredientsAtRuntime(
+                            VanillaTypes.ITEM,
+                            Collections.singletonList(registeredStone)
+                    );
+        });
+        */
+    }
+
+    public static boolean isPendingRefresh() {
+        return pendingRefresh;
+    }
+
+    public static void refresh() {
+        if (runtime == null) {
+            return;
+        }
+
+        if (!initialized) {
+            return;
+        }
+
+        pendingRefresh = false;
+
+        Set<ResourceLocation> discovered =
+                ClientKnowledgeCache.getDiscoveredItems();
+
+        Abhorrence.LOGGER.info(
+                "[Abhorrence] Before filtering: visible={}, discovered={}",
+                VISIBLE_ITEMS.size(),
+                discovered.size()
+        );
+
+        List<ItemStack> toAdd = new ArrayList<>();
+        List<ItemStack> toRemove = new ArrayList<>();
+
+        Set<ResourceLocation> newVisible =
+                new HashSet<>(discovered);
+
+        for (ItemStack stack : ALL_ITEMS) {
+            ResourceLocation id =
+                    Registry.ITEM.getKey(stack.getItem());
+
+            if (id == null) {
+                continue;
+            }
+
+            boolean shouldBeVisible = discovered.contains(id);
+            boolean isVisible = VISIBLE_ITEMS.contains(id);
+
+            if (shouldBeVisible && !isVisible) {
+                toAdd.add(stack);
+            } else if (!shouldBeVisible && isVisible) {
+                toRemove.add(stack);
+            }
+        }
+
+        if (!toRemove.isEmpty()) {
+            runtime.getIngredientManager()
+                    .removeIngredientsAtRuntime(
+                            VanillaTypes.ITEM,
+                            toRemove
+                    );
+        }
+
+        if (!toAdd.isEmpty()) {
+            runtime.getIngredientManager()
+                    .addIngredientsAtRuntime(
+                            VanillaTypes.ITEM,
+                            toAdd
+                    );
+        }
+
+        VISIBLE_ITEMS.clear();
+        VISIBLE_ITEMS.addAll(newVisible);
+
+        Abhorrence.LOGGER.info(
+                "[Abhorrence] JEI visibility updated: {} visible / {} total",
+                VISIBLE_ITEMS.size(),
+                ALL_ITEMS.size()
+        );
+    }
+}

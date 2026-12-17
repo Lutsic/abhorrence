@@ -1,0 +1,32 @@
+package com.abhorrence.core.jei;
+
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import com.abhorrence.core.Abhorrence;
+
+/*
+@Mod.EventBusSubscriber(
+        modid = Abhorrence.MOD_ID,
+        value = net.minecraftforge.api.distmarker.Dist.CLIENT,
+        bus = Mod.EventBusSubscriber.Bus.FORGE
+)
+ */
+public final class JeiClientEvents {
+
+    private JeiClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        /*
+        if (JeiIngredientVisibility.isPendingRefresh()) {
+            JeiIngredientVisibility.refresh();
+        }
+         */
+    }
+}

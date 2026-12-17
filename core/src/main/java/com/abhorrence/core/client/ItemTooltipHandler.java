@@ -1,3 +1,4 @@
+
 package com.abhorrence.core.client;
 
 import com.abhorrence.core.Abhorrence;
@@ -7,6 +8,7 @@ import net.minecraft.util.text.StringTextComponent;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -20,21 +22,20 @@ public final class ItemTooltipHandler {
     private ItemTooltipHandler() {
     }
 
-    @SubscribeEvent
+    //@SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onItemTooltip(ItemTooltipEvent event) {
-        if (event.getToolTip().isEmpty()) {
-            return;
-        }
-
-        // Удаляем стандартное имя предмета.
-        event.getToolTip().remove(0);
-
         ResourceLocation itemId =
                 event.getItemStack().getItem().getRegistryName();
 
         if (itemId == null) {
             return;
         }
+
+        event.getToolTip().removeIf(
+                line -> line.getString().equals(
+                        event.getItemStack().getDisplayName().getString()
+                )
+        );
 
         ClientKnowledgeCache.getCustomName(itemId)
                 .ifPresent(name ->

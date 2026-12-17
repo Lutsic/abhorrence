@@ -8,7 +8,6 @@
   "client": [
     "ExperimentalSettingsMixin",
     "EntityRendererManagerMixin",
-    "ItemStackMixin"
   ],
   "injectors": {
     "defaultRequire": 1

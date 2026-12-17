@@ -242,7 +242,6 @@ public final class ItemListPanel {
         List<Entry> result = new ArrayList<>();
 
         for (Entry entry : entries) {
-            String id = entry.id.toString().toLowerCase(Locale.ROOT);
             String customName = ClientKnowledgeCache.getCustomName(entry.id)
                     .orElse("");
 

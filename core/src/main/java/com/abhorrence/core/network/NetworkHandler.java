@@ -3,6 +3,7 @@ package com.abhorrence.core.network;
 import com.abhorrence.core.Abhorrence;
 import com.abhorrence.core.client.ClientKnowledgeCache;
 import com.abhorrence.core.knowledge.KnowledgeManager;
+// import com.abhorrence.core.jei.JeiIngredientVisibility;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
@@ -170,6 +171,7 @@ public final class NetworkHandler {
                                         packet.discoveredItems,
                                         packet.names
                                 );
+                                // JeiIngredientVisibility.refresh();
 
                                 if (packet.announce) {
                                     com.abhorrence.core.client.DiscoveryNotification.show();
