@@ -9,11 +9,13 @@ import traceback
 import json
 import subprocess
 
-from modpack_builder.chemistry import chemistry
-from modpack_builder.shaders import shaders
-from modpack_builder.resourcepacks import resourcepacks
-from modpack_builder.core import core
-from modpack_builder.external import external
+from modpack_builder.tasks.chemistry import chemistry
+from modpack_builder.tasks.shaders import shaders
+from modpack_builder.tasks.resourcepacks import resourcepacks
+from modpack_builder.tasks.core import core
+from modpack_builder.tasks.external import external
+
+from modpack_builder.prism import launch_instance
 
 start_time = time.perf_counter()
 
@@ -26,6 +28,7 @@ BOLD_GREEN = "\033[1;32m"
 GREEN = "\033[0;32m"
 BOLD_RED = "\033[1;31m"
 BOLD = "\033[1m"
+BOLD_YELLOW = "\033[1;33m"
 
 CLEAR_LINE = "\033[2K"
 CLEAR_BELOW = "\033[J"
@@ -39,6 +42,8 @@ parser.add_argument("--no_chemistry", action="store_true")
 parser.add_argument("--no_core", action="store_true")
 parser.add_argument("--no_external", action="store_true")
 parser.add_argument("--no_shaders", action="store_true")
+parser.add_argument("--run", action="store_true")
+parser.add_argument("--no_run", action="store_true")
 parser.add_argument("--release", action="store_true")
 
 args = parser.parse_args()
@@ -81,6 +86,11 @@ def get_config(args):
     config["no_core"] = args.no_core
     config["no_chemistry"] = args.no_chemistry
     config["no_external"] = args.no_external
+
+    if args.no_run:
+        config["run"] = False
+    elif args.run:
+        config["run"] = True
 
     return config
 
@@ -247,3 +257,9 @@ if __name__ == "__main__":
         release_build(config)
     else:
         dev_build(config)
+        if config["run"]:
+            if config["prism_integration"]:
+                launch_instance(config["instance"])
+            else:
+                print(f"{BOLD_YELLOW}[WARN] Run option enabled while Prism Integration is disabled{RESET}")
+                print(f"{BOLD_YELLOW}[WARN] Skipped launching the game!{RESET}")
