@@ -1,5 +1,5 @@
 # Modlist
-16 external mods, 17 total.
+23 external mods, 25 total.
 ## Custom mods
 - **Abhorrence: Core**
 - **Abhorrence: Chemistry**
@@ -15,6 +15,18 @@
 
 - **Applied Energistics 2** `8.4.7`
 [Curseforge](https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2), [Modrinth](https://modrinth.com/mod/ae2), [Website](https://appliedenergistics.org/), [Github](https://github.com/AppliedEnergistics/Applied-Energistics-2).
+
+- **Create** `0.3.2g`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/create), [Modrinth](https://modrinth.com/mod/create), [Website](https://createmod.net/).
+
+- **L_Ender's Cataclysm** `0.48 1.16.5`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm), [Modrinth](https://modrinth.com/mod/l_enders-cataclysm), [Github](https://github.com/lender544/cataclysm_1.16.5).
+
+- **MrCrayfish's Gun Mod** `1.2.6`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod).
+
+- **MrCrayfish's Vehicle Mod** `0.45.2`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-vehicle-mod).
 
 ## General
 - **Block Physics Overhaul** `0.1.0`
@@ -55,3 +67,12 @@
 
 - **Cloth Config API** `4.17.101`
 [Curseforge](https://www.curseforge.com/minecraft/mc-mods/cloth-config), [Modrinth](https://modrinth.com/mod/cloth-config). LGPL-3.0 License
+
+- **Flywheel (Legacy)** `0.2.5`
+  [Curseforge](https://www.curseforge.com/minecraft/mc-mods/flywheel), [Modrinth](https://modrinth.com/mod/flywheel).
+
+- **Citadel** `1.8.1`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/citadel), [Modrinth](https://modrinth.com/mod/citadel), [Github](https://github.com/AlexModGuy/Citadel).
+
+- **Obfuscate** `0.6.3`
+[Curseforge](https://www.curseforge.com/minecraft/mc-mods/obfuscate).

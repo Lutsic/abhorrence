@@ -34,6 +34,13 @@ public class ModItems {
                     )
             );
 
+    public static final RegistryObject<Item> ADVANCED_PANEL =
+            ITEMS.register("advanced_panel",
+                    () -> new Item(
+                            new Item.Properties().group(ModItemGroups.CHEMISTRY)
+                    )
+            );
+
     public static final RegistryObject<Item> HYDROGEN_BUCKET =
             ITEMS.register("hydrogen_bucket",
                     () -> new BucketItem(

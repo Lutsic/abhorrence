@@ -1,0 +1,18 @@
+{
+  "result": {
+    "item": "appliedenergistics2:wireless_receiver"
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" a ", "bcb", " b "],
+  "key": {
+    "b": {
+      "item": "chemistry:advanced_panel"
+    },
+    "c": {
+      "item": "appliedenergistics2:quartz_fiber"
+    },
+    "a": {
+      "item": "appliedenergistics2:fluix_pearl"
+    }
+  }
+}

@@ -12,6 +12,10 @@ You can change build configuration in `build.config.json` file. It should look l
   "target_dir": "/path/to/your/minecraft/folder/",
   "release_version": "test-build",
 
+  "run": false,
+  "prism_integration": false,
+  "instance": "some-instance",
+
   "no_resourcepacks": false,
   "no_shaders": false,
   "no_core": false,
@@ -21,6 +25,9 @@ You can change build configuration in `build.config.json` file. It should look l
 ```
 - `"target_dir"` specifies the game instance where the modpack will be installed. It is the path to your `.minecraft` folder, which contains folders such as `mods`, `saves`, etc. Your instance must be `1.16.5` with `Forge 36.2.34` installed for modpack to work.
 - `"release_version"` specifies the version name when building modpack as `.mrpack` file. Any string is accepted.
+- `run` specifies if the script should run a game instance. Only works with Prism.
+- `prism_integration` enables integration with Prism Launcher.
+- `instance` specifies the ID of the Prism Launcher instance.
 - All the `no_*` options are used to skip certain parts of the build process. 
 
 ### **2.  Arguments**
@@ -37,6 +44,9 @@ All the available arguments:
 --no_core # Skips compiling core mod.
 --no_chemistry # Skips compiling chemistry mod.
 --no_external # Skips downloading external files.
+
+--no_run # Skips launching prism instance.
+--run # Launches prism instance.
 
 --release # Builds modpack as .mrpack. See below for more info.
 ```

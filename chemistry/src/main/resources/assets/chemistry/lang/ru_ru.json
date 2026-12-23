@@ -1,8 +1,9 @@
 {
   "itemGroup.chemistry": "Abhorrence: Химия",
 
-  "item.chemistry.asteroid_teleporter": "Телепорт на астероид",
+  "item.chemistry.asteroid_teleporter": "Искаженный осколок",
   "item.chemistry.broken_singularity": "Сломанная сингулярность",
+  "item.chemistry.advanced_panel": "Продвинутая обшивка",
 
   "item.chemistry.hydrogen_bucket": "Ведро водорода",
   "block.chemistry.solid_hydrogen": "Блок кристаллов водорода",

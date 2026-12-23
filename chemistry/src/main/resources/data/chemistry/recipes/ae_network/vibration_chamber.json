@@ -1,0 +1,18 @@
+{
+  "result": {
+    "item": "appliedenergistics2:vibration_chamber"
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["aaa", "aba", "aca"],
+  "key": {
+    "a": {
+      "item": "chemistry:advanced_panel"
+    },
+    "c": {
+      "item": "appliedenergistics2:energy_acceptor"
+    },
+    "b": {
+      "item": "minecraft:furnace"
+    }
+  }
+}

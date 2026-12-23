@@ -1,0 +1,28 @@
+{
+  "type": "pneumaticcraft:pressure_chamber",
+  "inputs": [
+    {
+      "tag": "forge:ingots/aluminum"
+    },
+    {
+      "tag": "forge:ingots/steel"
+    },
+    {
+      "type": "pneumaticcraft:stacked_item",
+      "item": "mekanism:hdpe_sheet",
+      "count": 4
+    },
+    {
+      "type": "pneumaticcraft:stacked_item",
+      "item": "pneumaticcraft:plastic",
+      "count": 2
+    }
+  ],
+  "pressure": 2.0,
+  "results": [
+    {
+      "item": "chemistry:advanced_panel",
+      "count": 4
+    }
+  ]
+}

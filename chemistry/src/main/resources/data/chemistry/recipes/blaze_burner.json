@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:empty_blaze_burner"
+    },
+    {
+      "item": "cataclysm:ignitium_ingot"
+    }
+  ],
+  "result": {
+    "item": "create:blaze_burner"
+  }
+}

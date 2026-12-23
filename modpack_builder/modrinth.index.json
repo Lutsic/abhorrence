@@ -36,6 +36,21 @@
     },
     {
       "downloads": [
+        "https://cdn.modrinth.com/data/jJfV67b1/versions/AEa5lIzx/citadel-1.8.1-1.16.5.jar"
+      ],
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "fileSize": 482439,
+      "hashes": {
+        "sha1": "cf60d0fc6b6d1357832c64d665870f555f23e19b",
+        "sha512": "6e158ecf8181c14de68df35aa81042f45b44c247316d71eb0bac66e0dfbda47f0d6c03286f1e4be63b5955c5430bc0daf9f6ab7d0d105cd9fd3c41315000a3e0"
+      },
+      "path": "mods/citadel-1.8.1-1.16.5.jar"
+    },
+    {
+      "downloads": [
         "https://cdn.modrinth.com/data/nU0bVIaL/versions/1.16.4-53.3-forge/Patchouli-1.16.4-53.3.jar"
       ],
       "env": {

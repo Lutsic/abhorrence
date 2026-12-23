@@ -1,0 +1,12 @@
+{
+  "type": "cgm:workbench",
+  "materials": [
+    {
+      "item": "chemistry:advanced_panel",
+      "count": 28
+    }
+  ],
+  "result": {
+    "item": "cgm:assault_rifle"
+  }
+}

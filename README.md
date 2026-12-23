@@ -6,7 +6,7 @@
 The modpack is still under active development and is not meant to be played in its current state
 
 ## Mods
-18 external mods, 20 total. [Detailed modlist](modlist.md)
+23 external mods, 25 total. [Detailed modlist](modlist.md)
 
 Game version: `1.16.5`, Modloader: `Forge 36.2.34`
 

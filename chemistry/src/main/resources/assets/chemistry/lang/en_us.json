@@ -1,8 +1,9 @@
 {
   "itemGroup.chemistry": "Abhorrence: Chemistry",
 
-  "item.chemistry.asteroid_teleporter": "Asteroid Teleporter",
-  "item.chemistry.broken_singularity": "Broken singularity",
+  "item.chemistry.asteroid_teleporter": "Static Shard",
+  "item.chemistry.broken_singularity": "Broken Singularity",
+  "item.chemistry.advanced_panel": "Advanced Casing Sheet",
 
   "item.chemistry.hydrogen_bucket": "Hydrogen Bucket",
   "block.chemistry.solid_hydrogen": "Block of Hydrogen Crystals",

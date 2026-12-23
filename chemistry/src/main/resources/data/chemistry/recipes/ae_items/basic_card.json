@@ -1,0 +1,22 @@
+{
+  "result": {
+    "item": "appliedenergistics2:basic_card",
+    "count": 2
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ab ", "cdb", "ab "],
+  "key": {
+    "b": {
+      "tag": "forge:ingots/iron"
+    },
+    "c": {
+      "tag": "forge:dusts/redstone"
+    },
+    "a": {
+      "item": "forge:ingots/electrum"
+    },
+    "d": {
+      "item": "appliedenergistics2:calculation_processor"
+    }
+  }
+}

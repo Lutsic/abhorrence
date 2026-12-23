@@ -1,0 +1,15 @@
+{
+  "result": {
+    "item": "appliedenergistics2:charger"
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["aba", "a  ", "aba"],
+  "key": {
+    "a": {
+      "item": "chemistry:advanced_panel"
+    },
+    "b": {
+      "tag": "appliedenergistics2:crystals/fluix"
+    }
+  }
+}

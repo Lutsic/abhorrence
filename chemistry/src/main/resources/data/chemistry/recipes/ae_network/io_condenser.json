@@ -1,0 +1,18 @@
+{
+  "result": {
+    "item": "appliedenergistics2:condenser"
+  },
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["aba", "bcb", "aba"],
+  "key": {
+    "b": {
+      "tag": "appliedenergistics2:glass"
+    },
+    "a": {
+      "item": "chemistry:advanced_panel"
+    },
+    "c": {
+      "tag": "appliedenergistics2:dusts/fluix"
+    }
+  }
+}
