@@ -4,11 +4,13 @@ import shutil
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+THREAD = 4
 
-def core(disabled: bool, release=False):
+def core(disabled: bool, messages, release=False):
 
     if disabled:
-        return [4, f"{GREEN}IDLE{RESET}"]
+        messages.put((THREAD, f"{GREEN}IDLE{RESET}"))
+        return
 
     if release:
         saving_path = "build/mrpack/overrides/mods/"
@@ -17,6 +19,8 @@ def core(disabled: bool, release=False):
         saving_path = "build/mods/"
         Path("build/mods").mkdir(parents=True, exist_ok=True)
 
+
+    messages.put((THREAD, "Compiling core module..."))
     try:
         subprocess.run(
             ["./gradlew", "build"],
@@ -35,4 +39,5 @@ def core(disabled: bool, release=False):
     for jar in jars:
         shutil.copy2(jar, saving_path)
 
-    return [4, f"{GREEN}IDLE{RESET}"]
+    messages.put((THREAD, f"{GREEN}IDLE{RESET}"))
+    return

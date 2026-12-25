@@ -3,6 +3,7 @@
 - **Python 3.14** (Older versions may work, but are not tested).
 - **Requests library** (`requests`).
 - **Java 8** (Required for compiling Minecraft 1.16.5 mods).
+- **Cargo** (Rust)
 - **ZIP utility** (`zip`). The build script uses the system ZIP utility on Linux. Other implementations may also work.
 
 ### **1.  Config file**
@@ -20,7 +21,8 @@ You can change build configuration in `build.config.json` file. It should look l
   "no_shaders": false,
   "no_core": false,
   "no_chemistry": false,
-  "no_external": false
+  "no_external": false,
+  "no_asm": false
 }
 ```
 - `"target_dir"` specifies the game instance where the modpack will be installed. It is the path to your `.minecraft` folder, which contains folders such as `mods`, `saves`, etc. Your instance must be `1.16.5` with `Forge 36.2.34` installed for modpack to work.
@@ -44,6 +46,7 @@ All the available arguments:
 --no_core # Skips compiling core mod.
 --no_chemistry # Skips compiling chemistry mod.
 --no_external # Skips downloading external files.
+--no_asm # Skips compiling native Rust library.
 
 --no_run # Skips launching prism instance.
 --run # Launches prism instance.

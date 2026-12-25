@@ -3,8 +3,9 @@ from pathlib import Path
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+THREAD = 2
 
-def resourcepacks(disabled: bool, release=False):
+def resourcepacks(disabled: bool, messages, release=False):
     if disabled:
         return
 
@@ -14,6 +15,8 @@ def resourcepacks(disabled: bool, release=False):
     else:
         saving_path = "../../build/resourcepacks/AE2 textures backport.zip"
         Path("build/resourcepacks").mkdir(parents=True, exist_ok=True)
+
+    messages.put((THREAD, "Zipping AE2Textures..."))
 
     subprocess.run(
         ["zip", "-r", "-9", saving_path, "."],

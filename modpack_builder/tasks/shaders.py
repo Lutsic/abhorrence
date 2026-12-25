@@ -3,8 +3,9 @@ from pathlib import Path
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+THREAD = 2
 
-def shaders(disabled: bool, release=False):
+def shaders(disabled: bool, messages, release=False):
     if disabled:
         return
 
@@ -14,6 +15,8 @@ def shaders(disabled: bool, release=False):
     else:
         saving_path = "build/shaderpacks/IterationT-Abhorrence.zip"
         Path("build/shaderpacks").mkdir(parents=True, exist_ok=True)
+
+    messages.put((THREAD, "Zipping Shaders..."))
 
     try:
         subprocess.run(

@@ -10,5 +10,6 @@
   "no_shaders": false,
   "no_core": false,
   "no_chemistry": false,
-  "no_external": false
+  "no_external": true,
+  "no_asm": false
 }

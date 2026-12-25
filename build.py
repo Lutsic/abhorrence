@@ -3,17 +3,19 @@ import time
 import shutil
 from pathlib import Path
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 import os
 import traceback
 import json
 import subprocess
+import queue
 
 from modpack_builder.tasks.chemistry import chemistry
 from modpack_builder.tasks.shaders import shaders
 from modpack_builder.tasks.resourcepacks import resourcepacks
 from modpack_builder.tasks.core import core
 from modpack_builder.tasks.external import external
+from modpack_builder.tasks.asm import asm
 
 from modpack_builder.prism import launch_instance
 
@@ -32,7 +34,7 @@ BOLD_YELLOW = "\033[1;33m"
 
 CLEAR_LINE = "\033[2K"
 CLEAR_BELOW = "\033[J"
-CURSOR_UP_5 = "\033[5A"
+CURSOR_UP_6 = "\033[6A"
 
 #ARGUMENTS
 parser = argparse.ArgumentParser(description="Build tool for Abhorrence")
@@ -42,6 +44,7 @@ parser.add_argument("--no_chemistry", action="store_true")
 parser.add_argument("--no_core", action="store_true")
 parser.add_argument("--no_external", action="store_true")
 parser.add_argument("--no_shaders", action="store_true")
+parser.add_argument("--no_asm", action="store_true")
 parser.add_argument("--run", action="store_true")
 parser.add_argument("--no_run", action="store_true")
 parser.add_argument("--release", action="store_true")
@@ -81,11 +84,12 @@ def get_config(args):
 
     if args.target is not None:
         config["target_dir"] = args.target
-    config["no_resourcepacks"] = args.no_resourcepacks
-    config["no_shaders"] = args.no_shaders
-    config["no_core"] = args.no_core
-    config["no_chemistry"] = args.no_chemistry
-    config["no_external"] = args.no_external
+    if args.no_resourcepacks: config["no_resourcepacks"] = True
+    if args.no_shaders: config["no_shaders"] = True
+    if args.no_core: config["no_core"] = True
+    if args.no_chemistry: config["no_chemistry"] = True
+    if args.no_external: config["no_external"] = True
+    if args.no_asm: config["no_asm"] = True
 
     if args.no_run:
         config["run"] = False
@@ -94,6 +98,9 @@ def get_config(args):
 
     return config
 
+
+
+
 class Progress:
     def __init__(self):
         self.thread1_status = f"{GREEN}IDLE{RESET}"
@@ -101,6 +108,7 @@ class Progress:
         self.thread3_status = f"{GREEN}IDLE{RESET}"
         self.thread4_status = f"{GREEN}IDLE{RESET}"
         self.thread5_status = f"{GREEN}IDLE{RESET}"
+        self.thread6_status = f"{GREEN}IDLE{RESET}"
 
     def update(self, thread: int, status: str):
         if thread == 1:
@@ -113,19 +121,26 @@ class Progress:
             self.thread4_status = status
         elif thread == 5:
             self.thread5_status = status
-        print(CURSOR_UP_5, end="")
+        elif thread == 6:
+            self.thread6_status = status
+        print(CURSOR_UP_6, end="")
         print(CLEAR_BELOW, end="")
-        print(f"> {self.thread1_status}\n> {self.thread2_status}\n> {self.thread3_status}\n> {self.thread4_status}\n> {self.thread5_status}", flush=True)
+        print(f"> {self.thread1_status}\n> {self.thread2_status}\n> {self.thread3_status}\n> {self.thread4_status}\n> {self.thread5_status}\n> {self.thread6_status}", flush=True)
+
+
+
 
 def dev_build(config):
     def resourcepacks_and_shaders():
-        resourcepacks(config["no_resourcepacks"])
-        shaders(config["no_shaders"])
-        return [2, f"{GREEN}IDLE{RESET}"]
+        resourcepacks(config["no_resourcepacks"], messages)
+        shaders(config["no_shaders"], messages)
+        messages.put((2, f"{GREEN}IDLE{RESET}"))
 
     target_folder = Path(config["target_dir"])
 
     progress = Progress()
+    messages = queue.Queue()
+
     print("Target directory:", target_folder, end="\n\n")
     print(f"{BOLD}Building Abhorrence modpack...{RESET}", end="\n\n\n\n\n\n")
     progress.update(1, "Preparing build directory...")
@@ -145,23 +160,26 @@ def dev_build(config):
 
     progress.update(1,  f"{GREEN}IDLE{RESET}")
 
-    progress.update(2, "Zipping resourcepacks and shaders...")
-    progress.update(3, "Compiling chemistry mod...")
-    progress.update(4, "Compiling core mod...")
-    progress.update(5, "Downloading external files...")
-
     try:
-        with ThreadPoolExecutor(max_workers=4) as executor:
+        with ThreadPoolExecutor(max_workers=5) as executor:
             futures = [
                 executor.submit(resourcepacks_and_shaders),
-                executor.submit(chemistry, config["no_chemistry"]),
-                executor.submit(core, config["no_core"]),
-                executor.submit(external, config["no_external"]),
+                executor.submit(chemistry, config["no_chemistry"], messages),
+                executor.submit(core, config["no_core"], messages),
+                executor.submit(external, config["no_external"], messages),
+                executor.submit(asm, config["no_asm"], messages),
             ]
 
-            for future in as_completed(futures):
-                result = future.result()
-                progress.update(result[0], result[1])
+            while any(not f.done() for f in futures) or not messages.empty():
+                try:
+                    thread, status = messages.get(timeout=0.1)
+                    progress.update(thread, status)
+                except queue.Empty:
+                    continue
+
+            for future in futures:
+                future.result()
+
     except Exception as e:
         print(f"\n{BOLD_RED}Error:{RESET}")
         traceback.print_exc()
@@ -178,13 +196,17 @@ def dev_build(config):
     progress.update(1,  f"{GREEN}IDLE{RESET}")
     print(f"\n{BOLD_GREEN}BUILD SUCCESSFUL{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
 
+
+
+
 def release_build(config):
     def resourcepacks_and_shaders():
-        resourcepacks(False, release=True)
-        shaders(False, release=True)
-        return [2, f"{GREEN}IDLE{RESET}"]
+        resourcepacks(config["no_resourcepacks"], messages, release=True)
+        shaders(config["no_shaders"], messages, release=True)
+        messages.put((2, f"{GREEN}IDLE{RESET}"))
 
     progress = Progress()
+    messages = queue.Queue()
     print(f"Building a release build to {BOLD}build/Abhorrence-{config["release_version"]}.mrpack{RESET}", end="\n\n")
     print(f"{BOLD}Building Abhorrence modpack...{RESET}", end="\n\n\n\n\n\n")
     progress.update(1, "Preparing build directory...")
@@ -204,23 +226,25 @@ def release_build(config):
 
     progress.update(1,  f"{GREEN}IDLE{RESET}")
 
-    progress.update(2, "Zipping resourcepacks and shaders...")
-    progress.update(3, "Compiling chemistry mod...")
-    progress.update(4, "Compiling core mod...")
-    progress.update(5, "Downloading external files...")
-
     try:
-        with ThreadPoolExecutor(max_workers=4) as executor:
+        with ThreadPoolExecutor(max_workers=5) as executor:
             futures = [
                 executor.submit(resourcepacks_and_shaders),
-                executor.submit(chemistry, False, release=True),
-                executor.submit(core, False, release=True),
-                executor.submit(external, False, release=True),
+                executor.submit(chemistry, config["no_chemistry"], messages, release=True),
+                executor.submit(core, config["no_core"], messages, release=True),
+                executor.submit(external, config["no_external"], messages, release=True),
+                executor.submit(asm, config["no_asm"], messages, release=True),
             ]
 
-            for future in as_completed(futures):
-                result = future.result()
-                progress.update(result[0], result[1])
+            while any(not f.done() for f in futures) or not messages.empty():
+                try:
+                    thread, status = messages.get(timeout=0.1)
+                    progress.update(thread, status)
+                except queue.Empty:
+                    continue
+
+            for future in futures:
+                future.result()
 
     except Exception as e:
         print(f"\n{BOLD_RED}Error:{RESET}")
@@ -249,6 +273,9 @@ def release_build(config):
 
     progress.update(1,  f"{GREEN}IDLE{RESET}")
     print(f"\n{BOLD_GREEN}BUILD SUCCESSFUL{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
+
+
+
 
 if __name__ == "__main__":
     config = get_config(args)

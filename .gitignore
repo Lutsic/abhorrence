@@ -1,12 +1,20 @@
+# BUILD
 build/
-.idea/
 
+# CHEMISTRY MODULE
 chemistry/build/
 chemistry/run/
 chemistry/.idea/
 chemistry/.gradle/
 
+# CORE MODULE
 core/build/
 core/run/
 core/.idea/
 core/.gradle/
+
+# RUST ASM MODULE
+asm/target/
+
+# IDE
+.idea/

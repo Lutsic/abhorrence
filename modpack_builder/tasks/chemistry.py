@@ -4,10 +4,12 @@ import shutil
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+THREAD = 3
 
-def chemistry(disabled: bool, release=False):
+def chemistry(disabled: bool, messages, release=False):
     if disabled:
-        return [3, f"{GREEN}IDLE{RESET}"]
+        messages.put((THREAD, f"{GREEN}IDLE{RESET}"))
+        return
 
     if release:
         saving_path = "build/mrpack/overrides/mods/"
@@ -15,6 +17,8 @@ def chemistry(disabled: bool, release=False):
     else:
         saving_path = "build/mods/"
         Path("build/mods").mkdir(parents=True, exist_ok=True)
+
+    messages.put((THREAD, "Compiling chemistry module..."))
 
     try:
         subprocess.run(
@@ -33,4 +37,6 @@ def chemistry(disabled: bool, release=False):
 
     for jar in jars:
         shutil.copy2(jar, saving_path)
-    return [3, f"{GREEN}IDLE{RESET}"]
+
+    messages.put((THREAD, f"{GREEN}IDLE{RESET}"))
+    return
