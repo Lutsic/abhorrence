@@ -24,6 +24,7 @@ def chemistry(disabled: bool, messages, release=False):
         subprocess.run(
             ["./gradlew", "build"],
             stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             cwd="chemistry",
             check=True
         )

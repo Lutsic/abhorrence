@@ -24,6 +24,7 @@ def asm(disabled: bool, messages, release=False):
         subprocess.run(
             ["cargo", "build", "--release"],
             stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             cwd="asm",
             check=True
         )

@@ -1,7 +1,7 @@
 # Abhorrence
 ### An experimental Minecraft modpack that attempts to make the game actually interesting to play.
 ![screenshot1](docs/images/screenshot1.png)
-*An asteroid in orbit around a black hole*
+*An asteroid in open space*
 
 ## Documentation
 **[Abhorrence Docs](docs/documentation.md)**

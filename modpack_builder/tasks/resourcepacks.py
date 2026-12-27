@@ -24,3 +24,17 @@ def resourcepacks(disabled: bool, messages, release=False):
         cwd="resourcepacks/AE2Textures/",
         check=True
     )
+
+    if release:
+        saving_path = "../../build/mrpack/overrides/resourcepacks/Abhorrence.zip"
+    else:
+        saving_path = "../../build/resourcepacks/Abhorrence.zip"
+
+    messages.put((THREAD, "Zipping Abhorrence resources..."))
+
+    subprocess.run(
+        ["zip", "-r", "-9", saving_path, "."],
+        stdout=subprocess.DEVNULL,
+        cwd="resourcepacks/Abhorrence/",
+        check=True
+    )
