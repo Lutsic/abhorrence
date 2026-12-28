@@ -1,8 +1,10 @@
 import subprocess
 from pathlib import Path
+import time
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+BOLD_RED = "\033[1;31m"
 THREAD = 2
 
 def resourcepacks(disabled: bool, messages, release=False):
@@ -18,12 +20,17 @@ def resourcepacks(disabled: bool, messages, release=False):
 
     messages.put((THREAD, "Zipping AE2Textures..."))
 
-    subprocess.run(
-        ["zip", "-r", "-9", saving_path, "."],
-        stdout=subprocess.DEVNULL,
-        cwd="resourcepacks/AE2Textures/",
-        check=True
-    )
+    try:
+        with open("build/build_logs/ae2textures.log", "w") as log:
+            subprocess.run(
+                ["zip", "-r", "-9", saving_path, "."],
+                stdout=log,
+                stderr=log,
+                cwd="resourcepacks/AE2Textures/",
+                check=True
+            )
+    except Exception as e:
+        messages.put((THREAD, f"{BOLD_RED}TASK FAILED{RESET}"))
 
     if release:
         saving_path = "../../build/mrpack/overrides/resourcepacks/Abhorrence.zip"
@@ -32,9 +39,14 @@ def resourcepacks(disabled: bool, messages, release=False):
 
     messages.put((THREAD, "Zipping Abhorrence resources..."))
 
-    subprocess.run(
-        ["zip", "-r", "-9", saving_path, "."],
-        stdout=subprocess.DEVNULL,
-        cwd="resourcepacks/Abhorrence/",
-        check=True
-    )
+    try:
+        with open("build/build_logs/abhorrence_resources.log", "w") as log:
+            subprocess.run(
+                ["zip", "-r", "-9", saving_path, "."],
+                stdout=log,
+                stderr=log,
+                cwd="resourcepacks/Abhorrence/",
+                check=True
+            )
+    except Exception as e:
+        messages.put((THREAD, f"{BOLD_RED}TASK FAILED{RESET}"))

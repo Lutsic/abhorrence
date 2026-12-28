@@ -48,6 +48,7 @@ parser.add_argument("--no_asm", action="store_true")
 parser.add_argument("--run", action="store_true")
 parser.add_argument("--no_run", action="store_true")
 parser.add_argument("--release", action="store_true")
+parser.add_argument("--v", action="store_true")
 
 args = parser.parse_args()
 
@@ -148,6 +149,7 @@ def dev_build(config):
     shutil.rmtree("build", ignore_errors=True)
 
     Path("build").mkdir(parents=True, exist_ok=True)
+    Path("build/build_logs").mkdir(parents=True, exist_ok=True)
 
     progress.update(1, "Copying game files to build...")
     shutil.copytree(
@@ -173,6 +175,12 @@ def dev_build(config):
             while any(not f.done() for f in futures) or not messages.empty():
                 try:
                     thread, status = messages.get(timeout=0.1)
+                    if status == f"{BOLD_RED}TASK FAILED{RESET}":
+                        progress.update(thread, status)
+                        print(f"\n{BOLD_RED}Task in thread #{thread} failed!{RESET}")
+                        print(f"\n{BOLD_YELLOW}Check build logs at:{RESET} build/build_logs/")
+                        print(f"\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
+                        sys.exit(1)
                     progress.update(thread, status)
                 except queue.Empty:
                     continue
@@ -183,7 +191,9 @@ def dev_build(config):
     except Exception as e:
         print(f"\n{BOLD_RED}Error:{RESET}")
         traceback.print_exc()
-        print(f"\n\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
+        print(f"\n\n{BOLD_YELLOW}Check build logs at:{RESET} build/build_logs/")
+        print(f"\n\n{BOLD_RED}INTERNAL ERROR{RESET}")
+        print(f"\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
         sys.exit(1)
 
     progress.update(1,  f"Copying build to target directory...")
@@ -239,6 +249,12 @@ def release_build(config):
             while any(not f.done() for f in futures) or not messages.empty():
                 try:
                     thread, status = messages.get(timeout=0.1)
+                    if status == f"{BOLD_RED}TASK FAILED{RESET}":
+                        progress.update(thread, status)
+                        print(f"\n{BOLD_RED}Task in thread #{thread} failed!{RESET}")
+                        print(f"\n{BOLD_YELLOW}Check build logs at:{RESET} build/build_logs/")
+                        print(f"\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
+                        sys.exit(1)
                     progress.update(thread, status)
                 except queue.Empty:
                     continue
@@ -249,7 +265,9 @@ def release_build(config):
     except Exception as e:
         print(f"\n{BOLD_RED}Error:{RESET}")
         traceback.print_exc()
-        print(f"\n\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
+        print(f"\n\n{BOLD_YELLOW}Check build logs at:{RESET} build/build_logs/")
+        print(f"\n\n{BOLD_RED}INTERNAL ERROR{RESET}")
+        print(f"\n{BOLD_RED}BUILD FAILED{RESET} in {time.perf_counter() - start_time:.2f} seconds.")
         sys.exit(1)
 
     progress.update(1, "Copying modrinth index...")

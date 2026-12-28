@@ -1,9 +1,11 @@
 import subprocess
 from pathlib import Path
 import shutil
+import time
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+BOLD_RED = "\033[1;31m"
 THREAD = 3
 
 def chemistry(disabled: bool, messages, release=False):
@@ -19,17 +21,18 @@ def chemistry(disabled: bool, messages, release=False):
         Path("build/mods").mkdir(parents=True, exist_ok=True)
 
     messages.put((THREAD, "Compiling chemistry module..."))
-
     try:
-        subprocess.run(
-            ["./gradlew", "build"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            cwd="chemistry",
-            check=True
-        )
-    except subprocess.CalledProcessError as e:
-        raise e
+        with open("build/build_logs/chemistry.log", "w") as log:
+            subprocess.run(
+                ["./gradlew", "build"],
+                stdout=log,
+                stderr=log,
+                cwd="chemistry",
+                check=True
+            )
+    except Exception as e:
+        messages.put((THREAD, f"{BOLD_RED}TASK FAILED{RESET}"))
+
 
     jars = list(Path("chemistry/build/libs").glob("chemistry-*.jar"))
 

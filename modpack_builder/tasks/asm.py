@@ -1,9 +1,11 @@
 import subprocess
 from pathlib import Path
 import shutil
+import time
 
 GREEN = "\033[0;32m"
 RESET = "\033[0m"
+BOLD_RED = "\033[1;31m"
 THREAD = 6
 
 def asm(disabled: bool, messages, release=False):
@@ -20,16 +22,18 @@ def asm(disabled: bool, messages, release=False):
 
 
     messages.put((THREAD, "Compiling ASM native Rust library..."))
+
     try:
-        subprocess.run(
-            ["cargo", "build", "--release"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            cwd="asm",
-            check=True
-        )
-    except subprocess.CalledProcessError as e:
-        raise e
+        with open("build/build_logs/asm.log", "w") as log:
+            subprocess.run(
+                ["cargo", "build", "--release"],
+                stdout=log,
+                stderr=log,
+                cwd="asm",
+                check=True
+            )
+    except Exception as e:
+        messages.put((THREAD, f"{BOLD_RED}TASK FAILED{RESET}"))
 
     files = {
         Path("asm/target/release/abhorrence_asm.dll"),
